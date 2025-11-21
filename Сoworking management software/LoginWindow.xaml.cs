@@ -41,7 +41,6 @@ namespace Сoworking_management_software
 
             if (user != null)
             {
-                // Получаем клиента, связанного с пользователем
                 var client = Connection.entities.Clients.FirstOrDefault(c => c.UserId == user.UserId);
 
                 MainWindow mainWindow = new MainWindow(user, client);

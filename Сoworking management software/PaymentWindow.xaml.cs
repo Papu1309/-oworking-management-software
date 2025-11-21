@@ -44,7 +44,6 @@ namespace Сoworking_management_software
 
             txtAmount.Text = $"{amount:C}";
 
-            // Обработка изменения способа оплаты
             cmbPaymentMethod.SelectionChanged += (s, e) =>
             {
                 if (cmbPaymentMethod.SelectedItem is System.Windows.Controls.ComboBoxItem item)
@@ -66,7 +65,6 @@ namespace Сoworking_management_software
             string paymentMethod = ((System.Windows.Controls.ComboBoxItem)cmbPaymentMethod.SelectedItem).Content.ToString();
             paymentMethod = paymentMethod == "Банковская карта" ? "Card" : "Cash";
 
-            // Проверка баланса для карты
             if (paymentMethod == "Card" && currentClient.Balance < amount)
             {
                 txtMessage.Text = "Недостаточно средств на балансе";
@@ -75,7 +73,6 @@ namespace Сoworking_management_software
 
             try
             {
-                // Создание записи о платеже
                 var payment = new Payments
                 {
                     ReservationId = currentReservation.ReservationId,
@@ -86,13 +83,11 @@ namespace Сoworking_management_software
 
                 Connection.entities.Payments.Add(payment);
 
-                // Обновление баланса если оплата картой
                 if (paymentMethod == "Card")
                 {
                     currentClient.Balance -= amount;
                 }
 
-                // Обновление статуса бронирования
                 currentReservation.Status = "Confirmed";
 
                 Connection.entities.SaveChanges();

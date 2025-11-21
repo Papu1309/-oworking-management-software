@@ -35,7 +35,6 @@ namespace Сoworking_management_software
             string lastName = txtLastName.Text.Trim();
             string phone = txtPhone.Text.Trim();
 
-            // Проверка заполнения полей
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password) ||
                 string.IsNullOrEmpty(email) || string.IsNullOrEmpty(firstName) ||
                 string.IsNullOrEmpty(lastName))
@@ -50,14 +49,12 @@ namespace Сoworking_management_software
                 return;
             }
 
-            // Проверка уникальности логина
             if (Connection.entities.Users.Any(u => u.Username == username))
             {
                 txtMessage.Text = "Пользователь с таким логином уже существует";
                 return;
             }
 
-            // Создание нового пользователя
             var newUser = new Users
             {
                 Username = username,
@@ -72,7 +69,6 @@ namespace Сoworking_management_software
             Connection.entities.Users.Add(newUser);
             Connection.entities.SaveChanges();
 
-            // Создание записи клиента
             var newClient = new Clients
             {
                 UserId = newUser.UserId,

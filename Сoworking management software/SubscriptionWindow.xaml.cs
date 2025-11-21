@@ -97,7 +97,6 @@ namespace Сoworking_management_software
 
             try
             {
-                // Создание абонемента
                 var subscription = new Subscriptions
                 {
                     ClientId = currentClient.ClientId,
@@ -109,7 +108,6 @@ namespace Сoworking_management_software
 
                 Connection.entities.Subscriptions.Add(subscription);
 
-                // Списание средств
                 currentClient.Balance -= selectedSubscriptionType.Price;
 
                 Connection.entities.SaveChanges();

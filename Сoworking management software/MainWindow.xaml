@@ -13,7 +13,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Шапка -->
         <Border Background="#FF0080FF" Padding="10" Grid.Row="0">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -39,7 +38,6 @@
             </Grid>
         </Border>
 
-        <!-- Основное содержимое -->
         <TabControl Grid.Row="1">
             <TabItem Header="Бронирование">
                 <StackPanel Margin="10">
@@ -75,7 +73,6 @@
             </TabItem>
         </TabControl>
 
-        <!-- Статус бар -->
         <StatusBar Grid.Row="2">
             <StatusBarItem>
                 <TextBlock x:Name="txtStatus" Text="Готов"/>

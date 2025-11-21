@@ -37,7 +37,6 @@ namespace Сoworking_management_software
             txtUserName.Text = $"{currentUser.FirstName} {currentUser.LastName}";
             txtBalance.Text = $"Баланс: {currentClient.Balance:C}";
 
-            // Скрываем вкладку администрирования для обычных пользователей
             if (currentUser.Role != "Admin")
             {
                 adminTab.Visibility = Visibility.Collapsed;
@@ -110,7 +109,6 @@ namespace Сoworking_management_software
 
         private void UpdateBalance()
         {
-            // Обновляем баланс после операций
             currentClient = Connection.entities.Clients.FirstOrDefault(c => c.ClientId == currentClient.ClientId);
             if (currentClient != null)
             {

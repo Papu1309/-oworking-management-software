@@ -30,14 +30,12 @@ namespace Сoworking_management_software
         {
             var query = Connection.entities.Reservations.AsQueryable();
 
-            // Фильтр по статусу
             if (cmbStatusFilter.SelectedItem is ComboBoxItem statusItem &&
                 statusItem.Content.ToString() != "Все статусы")
             {
                 query = query.Where(r => r.Status == statusItem.Content.ToString());
             }
 
-            // Фильтр по дате
             if (dpDateFilter.SelectedDate.HasValue)
             {
                 query = query.Where(r => r.ReservationDate == dpDateFilter.SelectedDate.Value);
