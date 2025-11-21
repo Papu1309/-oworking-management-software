@@ -1,0 +1,65 @@
+﻿<Window x:Class="Сoworking_management_software.WorkplacesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Сoworking_management_software"
+        mc:Ignorable="d"
+        Title="WorkplacesWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Добавить" Click="Add_Click" Height="30" Padding="10,0"/>
+            <Button Content="Обновить" Click="Refresh_Click" Height="30" 
+                    Padding="10,0" Margin="10,0,0,0"/>
+        </StackPanel>
+
+        <DataGrid x:Name="workplacesGrid" Grid.Row="1" AutoGenerateColumns="False" 
+                  CanUserAddRows="False" SelectionChanged="workplacesGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер" Binding="{Binding Number}" Width="80"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+                <DataGridCheckBoxColumn Header="Доступно" Binding="{Binding IsAvailable}" Width="80"/>
+                <DataGridTextColumn Header="Цена за час" Binding="{Binding PricePerHour, StringFormat={}{0:C}}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Vertical" Margin="0,10,0,0">
+            <TextBlock Text="Редактирование рабочего места:" FontWeight="Bold" Margin="0,5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Номер:" Grid.Row="0" Grid.Column="0" Margin="5" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtNumber" Grid.Row="0" Grid.Column="1" Margin="5" Height="25"/>
+
+                <TextBlock Text="Цена:" Grid.Row="0" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtPrice" Grid.Row="0" Grid.Column="3" Margin="5" Height="25"/>
+
+                <CheckBox x:Name="chkAvailable" Content="Доступно" Grid.Row="0" Grid.Column="4" 
+                          Margin="5" VerticalAlignment="Center"/>
+
+                <TextBlock Text="Описание:" Grid.Row="1" Grid.Column="0" Margin="5" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtDescription" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" 
+                         Margin="5" Height="25"/>
+
+                <Button Content="Сохранить" Click="Save_Click" Grid.Row="1" Grid.Column="4" 
+                        Margin="5" Padding="10,5"/>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Window>

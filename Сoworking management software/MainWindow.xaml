@@ -1,0 +1,85 @@
+﻿<Window x:Class="Сoworking_management_software.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Сoworking_management_software"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Background="#FF0080FF" Padding="10" Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Коворкинг пространство" FontSize="20" 
+                           Foreground="White" FontWeight="Bold"/>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="1">
+                    <TextBlock Text="Добро пожаловать, " Foreground="White" 
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtUserName" Foreground="White" 
+                               FontWeight="Bold" VerticalAlignment="Center"
+                               Margin="5,0,20,0"/>
+                    <TextBlock x:Name="txtBalance" Foreground="White" 
+                               VerticalAlignment="Center" Margin="0,0,20,0"/>
+                    <Button Content="Выйти" Click="Logout_Click" 
+                            Background="Transparent" Foreground="White"
+                            BorderBrush="White" Padding="10,5"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Основное содержимое -->
+        <TabControl Grid.Row="1">
+            <TabItem Header="Бронирование">
+                <StackPanel Margin="10">
+                    <Button Content="Бронировать рабочее место" Click="BookWorkplace_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                    <Button Content="Бронировать переговорную" Click="BookMeetingRoom_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                    <Button Content="Купить абонемент" Click="BuySubscription_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Мои бронирования">
+                <StackPanel Margin="10">
+                    <Button Content="Просмотреть мои бронирования" Click="ViewMyReservations_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                    <Button Content="История платежей" Click="ViewPayments_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Администрирование" x:Name="adminTab">
+                <StackPanel Margin="10">
+                    <Button Content="Управление клиентами" Click="ManageClients_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                    <Button Content="Управление рабочими местами" Click="ManageWorkplaces_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                    <Button Content="Управление переговорными" Click="ManageMeetingRooms_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                    <Button Content="Все бронирования" Click="ViewAllReservations_Click" 
+                            Height="40" Margin="0,5" FontSize="14"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <!-- Статус бар -->
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock x:Name="txtStatus" Text="Готов"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
